@@ -3,40 +3,46 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ConversorMoedas.MainPage">
 
-    <VerticalStackLayout Padding="16" Spacing="12" WidthRequest="600" VerticalOptions="Center">
+
+
+<VerticalStackLayout Padding="16" Spacing="12" WidthRequest="600" VerticalOptions="Center">
         <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto">
+            
 
-            <Picker x:Name="FromPicker" Grid.Column="0" Title="De:">
+
+
+            <Picker x:Name="FromPicker" Grid.Column="0" Title="De:" SelectedIndexChanged="OnPickerChanged">
                 <Picker.Items>
-                    <x:String>USD - Dólar Americano</x:String>
-                    <x:String>EUR - Euro</x:String>
-                    <x:String>JPY - Iene Japonês</x:String>
-                    <x:String>BRL - Real Brasileiro</x:String>
+                    <x:String>USD</x:String>
+                    <x:String>EUR</x:String>
+                    <x:String>JPY</x:String>
+                    <x:String>BRL</x:String>
                 </Picker.Items>
             </Picker>
 
-            <Button Grid.Column="1" Text="Inverter" Margin="20,0" HeightRequest="40" VerticalOptions="End"/>
+            <Button Grid.Column="1" Text="Inverter" Margin="20,0" HeightRequest="40" VerticalOptions="End" ImageSource="alterar.png" 
+                    Clicked="OnInverterClicked"/>
 
-            <Picker x:Name="ToPicker" Grid.Column="2" Title="Para:">
+            <Picker x:Name="ToPicker" Grid.Column="2" Title="Para:" SelectedIndexChanged="OnPickerChanged">
                 <Picker.Items>
-                    <x:String>USD - Dólar Americano</x:String>
-                    <x:String>EUR - Euro</x:String>
-                    <x:String>JPY - Iene Japonês</x:String>
-                    <x:String>BRL - Real Brasileiro</x:String>
+                    <x:String>USD</x:String>
+                    <x:String>EUR</x:String>
+                    <x:String>JPY</x:String>
+                    <x:String>BRL</x:String>
                 </Picker.Items>
             </Picker>
         </Grid>
 
-        <Grid ColumnDefinitions="Auto,*,*" RowDefinitions="Auto" Margin="0,40,0,0">
-            <Label Text="Valor:" VerticalOptions="Center" Margin="0,0,20,0"  FontAttributes="Bold"/>
-            <Entry x:Name="AcountEntry" Grid.Column="1" Placeholder="ex 100,50" Keyboard="Numeric" WidthRequest="300"
-               HorizontalOptions="Start" />
-            <Button Grid.Column="2" Text="Converter" WidthRequest="100"/>
+        <Grid ColumnDefinitions="Auto,*, AUto" RowDefinitions="Auto" Margin="0,40,0,0">
+        <Label Text="Valor:" VerticalOptions="Center" Margin="0,0,20,0"  FontAttributes="Bold"/>
+        <Entry x:Name="AmountEntry" Grid.Column="1" Placeholder="ex 100,50" Keyboard="Numeric" WidthRequest="300"
+               HorizontalOptions="Start" TextChanged="OnAmountChanged" />
+        <Button Grid.Column="2" Text="Converter" WidthRequest="150" Clicked="OnConverterClicked" ImageSource="converter.png"/>
         </Grid>
 
-        <Label x:Name="ResultLabel" FontSize="18" FontAttributes="Bold"/>
+    <Label x:Name="ResultLabel" FontSize="18" FontAttributes="Bold"/>
 
-        <Label x:Name="InfoLabel" FontSize="12" TextColor="Gray"/>
+    <Label x:Name="InfoLabel" FontSize="12" TextColor="Gray"/>
 
     </VerticalStackLayout>
 

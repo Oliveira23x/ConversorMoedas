@@ -6,9 +6,10 @@
     xmlns:local="clr-namespace:ConversorMoedas"
     Title="ConversorMoedas">
 
-    <ShellContent
-        Title="Conversor de Moedas" 
+<ShellContent
+    Title="Conversor De Moedas"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
+
 
 </Shell>
